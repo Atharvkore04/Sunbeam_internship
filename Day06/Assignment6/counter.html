@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        #count {
+            font-size: 60px;
+            color: black;
+            margin: 20px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        .increment { background: green; }
+        .decrement { background: #dc2626; }
+        .reset { background: #2563eb; }
+
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Counter Application</h1>
+        <h2 id="count">0</h2>
+
+        <button class="increment" id="increment">Increment</button>
+        <button class="decrement" id="decrement">Decrement</button>
+        <button class="reset" id="reset">Reset</button>
+    </div>
+
+    <script>
+        let count = 0;
+        const display = document.getElementById("count");
+
+        function updateCounter() {
+            display.textContent = count;
+
+            if (count > 0) {
+                display.style.color = "green";
+            } else if (count < 0) {
+                display.style.color = "red";
+            } else {
+                display.style.color = "black";
+            }
+        }
+
+        document.getElementById("increment").addEventListener("click", () => {
+            count++;
+            updateCounter();
+        });
+
+        document.getElementById("decrement").addEventListener("click", () => {
+            count--;
+            updateCounter();
+        });
+
+        document.getElementById("reset").addEventListener("click", () => {
+            count = 0;
+            updateCounter();
+        });
+    </script>
+</body>
+</html>
